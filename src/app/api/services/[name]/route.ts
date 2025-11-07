@@ -43,7 +43,7 @@ export const PATCH = async (
     const newNamingCases = getNamingCases(body.serviceName);
 
     const configChange = {
-      oldServiceDir: path.join(PROJECT_ROOT_DIR.USER_ROOT, `${PROJECT_ROOT_DIR.SERVICES}/${name}`),
+      oldServiceDir: `${PROJECT_ROOT_DIR.SERVICES}/${name}`,
       newServiceDir: path.join(
         PROJECT_ROOT_DIR.USER_ROOT,
         `${PROJECT_ROOT_DIR.SERVICES}/${body.serviceName}`,
@@ -90,7 +90,7 @@ export const PATCH = async (
       }
     }
     const tsFiles = await getFiles({
-      dir: path.join(PROJECT_ROOT_DIR.USER_ROOT, PROJECT_ROOT_DIR.APP),
+      dir: PROJECT_ROOT_DIR.APP,
       fileExts: ["ts", "tsx"],
     });
     if (tsFiles.length > 0) {
@@ -127,7 +127,7 @@ export const DELETE = async (
     const { name } = await params;
     const targetService = await generateServiceRecord(name);
     const tsFiles = await getFiles({
-      dir: path.join(PROJECT_ROOT_DIR.USER_ROOT, PROJECT_ROOT_DIR.APP),
+      dir: PROJECT_ROOT_DIR.APP,
       fileExts: ["ts", "tsx"],
     });
 

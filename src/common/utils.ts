@@ -12,6 +12,9 @@ export const getDirectlyEntries = async (
   const basePath = path.join(PROJECT_ROOT_DIR.USER_ROOT, rootPath);
   const entries = await fs.readdir(basePath, { withFileTypes: true });
 
+  console.log("basePath", basePath);
+  console.log("entries", entries);
+
   const result = entries
     .filter((entry) => {
       if (entryType === "folder") {
@@ -76,7 +79,7 @@ export const getNamingCases = (
 };
 
 export const getFiles = async ({
-  dir,
+  dir: rootDir,
   fileNames = [],
   fileExts = [],
 }: {
@@ -84,6 +87,7 @@ export const getFiles = async ({
   fileNames?: string[];
   fileExts?: string[];
 }): Promise<string[]> => {
+  const dir = `${PROJECT_ROOT_DIR.USER_ROOT}/${rootDir}`;
   const entries = await fs.readdir(dir, { withFileTypes: true });
   let result: string[] = [];
 
@@ -106,7 +110,7 @@ export const getFiles = async ({
 
 export const getTypesFromFile = (filePath: string): TASTNode[] => {
   const project = new Project();
-  const sourceFile = project.addSourceFileAtPath(filePath);
+  const sourceFile = project.addSourceFileAtPath(`${PROJECT_ROOT_DIR.USER_ROOT}/${filePath}`);
 
   const result: TASTNode[] = [];
 
@@ -355,7 +359,7 @@ export const apiWrapper = async <T>(handler: () => Promise<T>): Promise<TRespons
 export const generateServiceRecord = async (serviceName: string): Promise<TService> => {
   console.log("name", serviceName);
   console.log("baseUrl", getBaseUrl(serviceName));
-  console.log("namingCases", getNamingCases(serviceName));
+  console.log("getNamingCases", getNamingCases(serviceName));
   console.log(
     "numberOfGroups",
     await getDirectlyEntries(`${PROJECT_ROOT_DIR.SERVICES}/${serviceName}`),

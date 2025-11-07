@@ -13,7 +13,6 @@ import {
 export const GET = async (): Promise<Response> => {
   const resp = await apiWrapper(async () => {
     const rawServices = await getDirectlyEntries(`${PROJECT_ROOT_DIR.SERVICES}`);
-    console.log("rawServices", rawServices);
     const services = await Promise.all(
       rawServices.map(async (service) => await generateServiceRecord(service)),
     );
